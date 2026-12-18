@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<style>
+  @font-face {
+    font-family: "Cormorant Garamond";
+    src: url("file:///workspace/.grok/fonts/CormorantGaramond-Medium.ttf") format("truetype");
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: block;
+  }
+  html, body {
+    margin: 0;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #F4EFE6;
+  }
+  .card {
+    width: 1200px;
+    height: 630px;
+    position: relative;
+    background:
+      radial-gradient(ellipse at 50% 46%, #F7F3EC 0%, #F4EFE6 58%, #EBE3D6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateY(-4px);
+  }
+  .cross {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 22px;
+  }
+  h1 {
+    margin: 0;
+    padding: 0;
+    font-family: "Cormorant Garamond", "Liberation Serif", serif;
+    font-weight: 500;
+    font-size: 156px;
+    line-height: 0.8;
+    letter-spacing: 0.22em;
+    color: #1C1712;
+    text-indent: 0.22em; /* optically center tracking */
+  }
+  .rule {
+    width: 148px;
+    height: 1px;
+    background: #8C6B3E;
+    margin: 28px 0 18px;
+  }
+  p {
+    margin: 0;
+    font-family: "Cormorant Garamond", "Liberation Serif", serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: 0.46em;
+    text-indent: 0.46em;
+    color: #8C6B3E;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="lockup">
+      <svg class="cross" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="13.2" y="1" width="5.6" height="30" fill="#7A3E32"/>
+        <rect x="1" y="8.2" width="30" height="5.6" fill="#7A3E32"/>
+      </svg>
+      <h1>AGNUS</h1>
+      <div class="rule"></div>
+      <p>CLOTHING HOUSE</p>
+    </div>
+  </div>
+</body>
+</html>

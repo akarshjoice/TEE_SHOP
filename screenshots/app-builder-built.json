@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Agnus — Wear your faith",
+      "hasCanvas": false,
+      "bodyTextLen": 1960,
+      "bodyTextHash": "f4423192b57870cf6346c3d9dbd3deb3de4c6c14f01535cf9c2713cb0ae45668",
+      "bodyTextPrefix": "MADE TO ORDER · FREE SHIPPING OVER $75 SHOP HOODIES SAINTS ABOUT",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Agnus — Wear your faith",
+      "hasCanvas": false,
+      "bodyTextLen": 1934,
+      "bodyTextHash": "8ed8c13868b37c2cf2fb16bd5e3f751fc903858b89a088e41cd7cc41e170ddcd",
+      "bodyTextPrefix": "MADE TO ORDER · FREE SHIPPING OVER $75 Agnus THE WINTER EDIT Wea",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}

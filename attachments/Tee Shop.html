@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tee Shop</title>
+<meta name="claude:search" content="An online t-shirt store front with a hero banner, product grid, category tiles, a slide-out cart and footer. Shoppers add tees to a cart and send their order with name, phone and address to the shop owner by WhatsApp or email. Similar to a small Shopify-style apparel store.">
+<style>
+:root{--bg:#fff;--alt:#f5f3ef;--text:#161616;--muted:#6b6b70;--accent:#161616;--accent-t:#fff;--line:#e6e3dd;--err:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--alt:#1b1a18;--text:#f2f0eb;--muted:#a3a19b;--accent:#f2f0eb;--accent-t:#121211;--line:#33312d;--err:#f2b8b5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121211;--alt:#1b1a18;--text:#f2f0eb;--muted:#a3a19b;--accent:#f2f0eb;--accent-t:#121211;--line:#33312d;--err:#f2b8b5;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+a{color:inherit}
+.bar{background:var(--accent);color:var(--accent-t);text-align:center;font-size:.8rem;padding:7px 12px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1200px;margin:0 auto;padding:14px 20px}
+.logo{font-weight:800;font-size:1.25rem;letter-spacing:.04em;text-decoration:none}
+.links{display:flex;gap:22px;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+.links a{text-decoration:none;color:var(--muted)}.links a:hover{color:var(--text)}
+@media(max-width:640px){.links{display:none}}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:10px 16px;background:var(--accent);color:var(--accent-t);font-weight:600}
+button.alt{background:transparent;color:var(--text);border:1px solid var(--line)}
+#cartBtn{position:relative}
+#cnt{display:inline-block;min-width:20px;margin-left:6px;border-radius:10px;background:var(--accent-t);color:var(--accent);font-size:.75rem;padding:0 5px}
+.hero{background:linear-gradient(135deg,#e8e1d5,#cfc3b0);color:#161616;text-align:center;padding:70px 20px 80px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero svg{width:110px;height:110px;opacity:.9}
+.hero h1{margin:0;font-size:clamp(2rem,6vw,3.4rem);line-height:1.1}
+.hero p{margin:0;max-width:460px;opacity:.8}
+.hero button{background:#161616;color:#fff;padding:13px 28px;margin-top:8px}
+section{max-width:1200px;margin:0 auto;padding:40px 20px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h2{margin:0;font-size:1.4rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:6px 14px;border-radius:20px;font-size:.85rem;background:transparent;color:var(--text);border:1px solid var(--line)}
+.chip.on{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;gap:6px}
+.pic{background:var(--alt);border-radius:10px;display:flex;justify-content:center;padding:26px 0}
+.pic svg{width:140px;height:140px}
+.card h3{margin:6px 0 0;font-size:.98rem}
+.card .d{margin:0;color:var(--muted);font-size:.85rem;flex:1}
+.price{font-weight:700}
+.buy{display:flex;gap:8px;margin-top:4px}
+.buy select{width:78px}
+.buy button{flex:1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.tile{background:var(--alt);border:1px solid var(--line);border-radius:10px;padding:30px 14px;text-align:center;font-weight:600;color:var(--text)}
+.alt-bg{background:var(--alt)}
+.about{max-width:640px;margin:0 auto;text-align:center;color:var(--muted)}
+footer{border-top:1px solid var(--line)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.fg h4{margin:0 0 8px}.fg a,.fg p{display:block;margin:4px 0;color:var(--muted);font-size:.9rem;text-decoration:none}
+.sub{display:flex;gap:8px;margin-top:6px}
+.copy{text-align:center;color:var(--muted);font-size:.8rem;padding:0 20px 28px}
+label{display:block;font-size:.85rem;margin:10px 0 3px;color:var(--muted)}
+input,select,textarea{width:100%;font:inherit;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.err{color:var(--err);min-height:1.2em;font-size:.88rem;margin:8px 0 0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:5}
+.ov.on{display:flex}
+#ov{align-items:flex-end;justify-content:center}
+.modal{background:var(--bg);width:100%;max-width:480px;max-height:92%;overflow:auto;border-radius:16px 16px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:600px){#ov{align-items:center}.modal{border-radius:16px}}
+.btns{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.wa{background:#1fa855;color:#fff}
+#cv{justify-content:flex-end}
+.drawer{background:var(--bg);width:min(400px,100%);height:100%;display:flex;flex-direction:column;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#lines{flex:1;overflow:auto}
+.ln{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.ln div{flex:1}.ln small{color:var(--muted)}
+.q{display:flex;align-items:center;gap:6px}.q button{padding:2px 9px}
+.tot{display:flex;justify-content:space-between;font-weight:700;padding:12px 0}
+.adminwrap{max-width:1200px;margin:0 auto;padding:0 20px 28px}
+.adminwrap #adPanel{max-width:420px;margin-top:10px}.adminwrap #adSave{margin-top:10px}
+</style>
+</head>
+<body>
+<div class="bar">Order in a minute on WhatsApp or email. We confirm every order personally.</div>
+<nav>
+<a class="logo" href="#top" id="top">TEE SHOP</a>
+<div class="links"><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<button class="alt" id="cartBtn">Cart<span id="cnt">0</span></button>
+</nav>
+<div class="hero">
+<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M35 10 L10 25 L20 42 L30 36 L30 90 L70 90 L70 36 L80 42 L90 25 L65 10 Q50 24 35 10Z" fill="#161616"/></svg>
+<h1>Wear What You Love.</h1>
+<p>Soft, well-made tees for every day. Pick your favorites and order in a few taps.</p>
+<button id="heroBtn">Shop T-Shirts</button>
+</div>
+<section id="shop">
+<div class="sh"><h2>Products</h2><div class="chips" id="chips" data-dyn></div></div>
+<div class="grid" id="grid" data-dyn></div>
+</section>
+<div class="alt-bg"><section id="collections">
+<div class="sh"><h2>Shop by Collection</h2></div>
+<div class="tiles" id="tiles" data-dyn></div>
+</section></div>
+<section id="about"><div class="about"><h2>Our Story</h2><p>We make everyday t-shirts that feel good and last. Every order is confirmed with you personally, so you always know what is on its way.</p></div></section>
+<footer id="contact"><section><div class="fg">
+<div><h4>Shop</h4><a href="#shop">All Products</a><a href="#collections">Collections</a></div>
+<div><h4>Customer Care</h4><a id="fWa" href="#">WhatsApp us</a><a id="fMail" href="#">Email us</a><p>Shipping and returns: ask us when you order.</p></div>
+<div><h4>Join our email list</h4><p>Get deals and early access to new tees.</p><div class="sub"><input id="subE" type="email" placeholder="Email" aria-label="Email"><button id="subB">Join</button></div></div>
+</div></section><div class="copy">© 2026 Tee Shop</div></footer>
+
+<div class="ov" id="cv"><div class="drawer">
+<div class="dh"><h2>Your cart</h2><button class="alt" id="cClose">Close</button></div>
+<div id="lines" data-dyn></div>
+<div class="tot"><span>Total</span><span id="tot"></span></div>
+<button id="chk">Checkout</button>
+</div></div>
+
+<div class="ov" id="ov"><div class="modal" role="dialog" aria-modal="true">
+<h2>Delivery details</h2>
+<label for="name">Your name</label><input id="name" autocomplete="name">
+<label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel">
+<label for="addr">Delivery address</label><textarea id="addr" rows="3" autocomplete="street-address"></textarea>
+<label for="note">Notes (optional)</label><input id="note">
+<div class="err" id="err"></div>
+<div class="btns">
+<button class="wa" id="sendWa">Send order on WhatsApp</button>
+<button id="sendMail">Send order by email</button>
+<button class="alt" id="close">Back</button>
+</div>
+</div></div>
+
+<script type="application/json" id="cfg">{"wa":"919999999999","email":"orders@example.com"}</script>
+<script>
+var CFG=JSON.parse(document.getElementById("cfg").textContent);
+var CURRENCY="₹";
+var CATS=["Everyday","Oversized","Graphic","Polo","Kids"];
+var P=[
+ {id:"T1",n:"Classic Crew Tee",p:499,c:"#1d1d1f",k:"Everyday",d:"Soft 100% cotton, regular fit."},
+ {id:"T2",n:"Oversized Drop-Shoulder",p:649,c:"#c9b79c",k:"Oversized",d:"Heavyweight cotton with a boxy fit."},
+ {id:"T3",n:"Graphic Print Tee",p:599,c:"#2f5d8a",k:"Graphic",d:"Bold front print, combed cotton."},
+ {id:"T4",n:"Polo Tee",p:749,c:"#7a2e3a",k:"Polo",d:"Smart-casual collar, stretch pique."},
+ {id:"T5",n:"Minimal Pocket Tee",p:549,c:"#5f7a61",k:"Everyday",d:"Clean look with a chest pocket."},
+ {id:"T6",n:"Kids Fun Tee",p:399,c:"#e0a93b",k:"Kids",d:"Gentle on skin, bright colors."}
+];
+var SIZES=["S","M","L","XL","XXL"],cart=[],filt="All",$=function(i){return document.getElementById(i)};
+function tee(c){return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M35 10 L10 25 L20 42 L30 36 L30 90 L70 90 L70 36 L80 42 L90 25 L65 10 Q50 24 35 10Z" fill="'+c+'" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/></svg>'}
+function money(n){return CURRENCY+n.toLocaleString()}
+function find(id){return P.filter(function(p){return p.id===id})[0]}
+function drawGrid(){
+ $("chips").innerHTML=["All"].concat(CATS).map(function(c){return '<button class="chip'+(c===filt?' on':'')+'" data-f="'+c+'">'+c+'</button>'}).join("");
+ $("grid").innerHTML=P.filter(function(p){return filt==="All"||p.k===filt}).map(function(p){return '<div class="card"><div class="pic">'+tee(p.c)+'</div><h3>'+p.n+'</h3><p class="d">'+p.d+'</p><div class="price">'+money(p.p)+'</div><div class="buy"><select aria-label="Size" id="s'+p.id+'">'+SIZES.map(function(s){return '<option'+(s==="L"?' selected':'')+'>'+s+'</option>'}).join("")+'</select><button data-add="'+p.id+'">Add</button></div></div>'}).join("");
+}
+$("tiles").innerHTML=CATS.map(function(c){return '<button class="tile" data-f="'+c+'">'+c+'</button>'}).join("");
+function setF(f){filt=f;drawGrid();$("shop").scrollIntoView()}
+document.addEventListener("click",function(e){
+ var f=e.target.getAttribute&&e.target.getAttribute("data-f");if(f){setF(f);return}
+ var a=e.target.getAttribute&&e.target.getAttribute("data-add");
+ if(a){var sz=$("s"+a).value,l=cart.filter(function(x){return x.id===a&&x.s===sz})[0];if(l)l.q++;else cart.push({id:a,s:sz,q:1});drawCart();e.target.textContent="Added";setTimeout(function(){e.target.textContent="Add"},900)}
+});
+function total(){return cart.reduce(function(t,l){return t+find(l.id).p*l.q},0)}
+function drawCart(){
+ $("cnt").textContent=cart.reduce(function(t,l){return t+l.q},0);
+ $("lines").innerHTML=cart.length?cart.map(function(l,i){var p=find(l.id);return '<div class="ln"><div>'+p.n+'<br><small>Size '+l.s+' · '+money(p.p)+'</small></div><div class="q"><button class="alt" data-q="'+i+'" data-d="-1">−</button>'+l.q+'<button class="alt" data-q="'+i+'" data-d="1">+</button></div></div>'}).join(""):'<p style="color:var(--muted)">Your cart is empty.</p>';
+ $("tot").textContent=money(total());
+}
+$("lines").onclick=function(e){var i=e.target.getAttribute("data-q");if(i===null)return;cart[i].q+=parseInt(e.target.getAttribute("data-d"));if(cart[i].q<1)cart.splice(i,1);drawCart()};
+$("cartBtn").onclick=function(){$("cv").className="ov on"};
+$("cClose").onclick=function(){$("cv").className="ov"};
+$("cv").onclick=function(e){if(e.target===$("cv"))$("cv").className="ov"};
+$("heroBtn").onclick=function(){$("shop").scrollIntoView()};
+$("chk").onclick=function(){if(!cart.length)return;$("err").textContent="";$("cv").className="ov";$("ov").className="ov on"};
+$("close").onclick=function(){$("ov").className="ov"};
+$("ov").onclick=function(e){if(e.target===$("ov"))$("ov").className="ov"};
+function build(){
+ var n=$("name").value.trim(),ph=$("phone").value.trim(),a=$("addr").value.trim();
+ if(!n||!ph||!a){$("err").textContent="Please fill in your name, phone and address.";return null}
+ $("err").textContent="";
+ var nt=$("note").value.trim();
+ return "New order\n\n"+cart.map(function(l){var p=find(l.id);return "- "+p.n+" ("+p.id+"), size "+l.s+" x "+l.q+" = "+money(p.p*l.q)}).join("\n")+"\n\nTotal: "+money(total())+"\n\nName: "+n+"\nPhone: "+ph+"\nAddress: "+a+(nt?"\nNotes: "+nt:"");
+}
+function links(){$("fWa").href="https://wa.me/"+CFG.wa;$("fMail").href="mailto:"+CFG.email}
+$("sendWa").onclick=function(){var m=build();if(m)window.open("https://wa.me/"+CFG.wa+"?text="+encodeURIComponent(m),"_blank")};
+$("sendMail").onclick=function(){var m=build();if(m)location.href="mailto:"+CFG.email+"?subject="+encodeURIComponent("New order")+"&body="+encodeURIComponent(m)};
+$("subB").onclick=function(){var e=$("subE").value.trim();if(e)location.href="mailto:"+CFG.email+"?subject="+encodeURIComponent("Join email list")+"&body="+encodeURIComponent("Please add me to your list: "+e)};
+drawGrid();drawCart();links();
+// ===== ADMIN (only shown to the page owner or editors) =====
+function publishCfg(wa,em){
+ var c=document.documentElement.cloneNode(true);
+ c.querySelectorAll("[data-live]").forEach(function(n){n.remove()});
+ c.querySelectorAll("[data-dyn]").forEach(function(n){n.innerHTML=""});
+ c.querySelectorAll(".ov.on").forEach(function(n){n.className="ov"});
+ c.querySelector("#cfg").textContent=JSON.stringify({wa:wa,email:em}).replace(/</g,"\\u003c");
+ return claude.use("artifact").then(function(a){return a.publish("<!DOCTYPE html>\n"+c.outerHTML)});
+}
+function showAdmin(){
+ var w=document.createElement("div");
+ w.className="adminwrap";w.setAttribute("data-live","1");
+ w.innerHTML='<button class="alt" id="adBtn">Admin settings</button><div id="adPanel" hidden><label for="adWa">WhatsApp number (country code + number, digits only)</label><input id="adWa" inputmode="numeric"><label for="adEm">Order email</label><input id="adEm" type="email"><div class="err" id="adErr"></div><button id="adSave">Save</button></div>';
+ document.body.appendChild(w);
+ $("adBtn").onclick=function(){var p=$("adPanel");p.hidden=!p.hidden;$("adWa").value=CFG.wa;$("adEm").value=CFG.email;$("adErr").textContent=""};
+ $("adSave").onclick=function(){
+  var wa=$("adWa").value.replace(/[^\d]/g,""),em=$("adEm").value.trim();
+  if(wa.length<8||wa.length>15){$("adErr").textContent="Enter the WhatsApp number with country code, 8 to 15 digits.";return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$("adErr").textContent="Enter a valid email address.";return}
+  $("adErr").textContent="Saving…";
+  publishCfg(wa,em).catch(function(e){$("adErr").textContent="Could not save: "+((e&&e.message)||"not allowed")});
+ };
+}
+if(window.claude&&claude.use){claude.use("user").then(function(u){return u&&u.canEdit()}).then(function(ok){if(ok)showAdmin()}).catch(function(){})}
+</script>
+</body>
+</html>
